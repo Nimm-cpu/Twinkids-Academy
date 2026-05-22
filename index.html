@@ -1,0 +1,503 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Twin Kids Academy · Utawala, Nairobi</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<!-- Font Awesome 5 (free) -->
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+		<link rel="stylesheet" href="assets/css/style.css"/>
+		<!-- Inline external CSS (replaces assets/css/main.css) -->
+		<style id="external-css">
+			/* ===== RESET / BASE (Dimension inspired, adapted for Kenyan school) ===== */
+			@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,900');
+			html { box-sizing: border-box; }
+			*, *:before, *:after { box-sizing: inherit; }
+			body {
+				background: #1e1f23;
+				font-family: 'Source Sans Pro', sans-serif;
+				font-weight: 300;
+				color: #6c757d;
+				line-height: 1.65;
+				font-size: 15pt;
+				margin: 0;
+				padding: 0;
+				text-rendering: optimizeLegibility;
+				-webkit-font-smoothing: antialiased;
+			}
+			body.is-preload:before { display: none; }
+			a { color: #ffb400; border-bottom: 1px dotted; text-decoration: none; }
+			a:hover { border-bottom-color: transparent; color: #ffc107 !important; }
+			strong, b { color: #ffffff; font-weight: 600; }
+			h1, h2, h3, h4, h5, h6 { color: #ffffff; font-weight: 700; line-height: 1.3; letter-spacing: 0.1rem; text-transform: uppercase; }
+			h1 a, h2 a, h3 a { color: inherit; text-decoration: none; border: 0; }
+			/* ----- wrapper / bg (Kenya theme touch) ----- */
+			#bg {
+				position: fixed;
+				top: 0; left: 0;
+				width: 100%; height: 100%;
+				z-index: -1;
+				background: linear-gradient(135deg, #1e3c2e 0%, #b8860b 100%);
+				background-size: cover;
+				opacity: 0.95;
+			}
+			#wrapper {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				min-height: 100vh;
+				position: relative;
+				z-index: 2;
+				padding: 2rem 1rem;
+			}
+			/* ----- header / logo (school badge) ----- */
+			#header {
+				background: rgba(0,0,0,0.35);
+				border-radius: 30px;
+				padding: 2rem 3rem;
+				margin-bottom: 2rem;
+				backdrop-filter: blur(8px);
+				text-align: center;
+				box-shadow: 0 0 30px rgba(0,0,0,0.5);
+				border: 1px solid rgba(255,255,255,0.15);
+				max-width: 700px;
+			}
+			#header .logo {
+				border: 2px solid #ffb400;
+				border-radius: 100%;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 6rem;
+				width: 6rem;
+				line-height: 6rem;
+				margin-bottom: 1.5rem;
+				color: #ffb400;
+				font-size: 2.5rem;
+				background: rgba(0,0,0,0.4);
+			}
+			#header .inner h1 {
+				font-size: 3rem;
+				margin-bottom: 0.2rem;
+				color: #fff;
+				text-shadow: 0 4px 8px rgba(0,0,0,0.7);
+			}
+			#header .inner p {
+				color: rgba(255,255,200,0.9);
+				font-size: 1.2rem;
+				letter-spacing: 1px;
+			}
+			/* navigation */
+			#header nav ul {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.8rem;
+				list-style: none;
+				padding: 0;
+				margin: 2rem 0 0 0;
+			}
+			#header nav ul li a {
+				border: 2px solid rgba(255,255,255,0.3);
+				border-radius: 40px;
+				padding: 0.8rem 1.8rem;
+				color: #fff;
+				font-weight: 600;
+				letter-spacing: 0.1rem;
+				text-transform: uppercase;
+				font-size: 0.9rem;
+				background: rgba(0,0,0,0.3);
+				transition: 0.2s;
+				display: inline-block;
+				border-bottom: 2px solid transparent;
+			}
+			#header nav ul li a:hover {
+				background: #ffb400;
+				border-color: #ffb400;
+				color: #1e1f23 !important;
+			}
+			/* main articles */
+			#main {
+				width: 100%;
+				max-width: 1000px;
+				margin: 2rem auto;
+			}
+			#main article {
+				background: rgba(10, 20, 10, 0.75);
+				backdrop-filter: blur(12px);
+				border-radius: 40px;
+				padding: 2.5rem;
+				border: 1px solid rgba(255,215,0,0.3);
+				box-shadow: 0 25px 40px -12px rgba(0,0,0,0.7);
+				color: #e0e0d0;
+				display: none;
+			}
+			#main article.active {
+				display: block;
+			}
+			#main .major {
+				font-size: 2.5rem;
+				border-bottom: 4px solid #ffb400;
+				padding-bottom: 0.5rem;
+				margin-bottom: 2rem;
+				display: inline-block;
+				color: #fff;
+			}
+			.image.main { border-radius: 30px; overflow: hidden; margin: 1.5rem 0; display: block; }
+			.image.main img { width: 100%; height: auto; display: block; }
+			/* noticeboard / table styles */
+			.notice-list, .exam-list {
+				list-style: none;
+				padding: 0;
+			}
+			.notice-list li, .exam-list li {
+				background: rgba(255,255,240,0.08);
+				margin: 0.8rem 0;
+				padding: 1rem 1.5rem;
+				border-left: 8px solid #ffb400;
+				border-radius: 20px;
+				font-weight: 400;
+				display: flex;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				backdrop-filter: blur(4px);
+			}
+			.notice-date, .exam-date {
+				color: #ffd966;
+				font-weight: 600;
+				margin-right: 1rem;
+			}
+			.notice-tag {
+				background: #b8860b;
+				padding: 0.2rem 1rem;
+				border-radius: 50px;
+				font-size: 0.8rem;
+				color: #000;
+				font-weight: bold;
+			}
+			.btn-download {
+				background: #ffb400;
+				color: #1e1f23 !important;
+				padding: 0.2rem 1.2rem;
+				border-radius: 30px;
+				font-weight: 600;
+				font-size: 0.9rem;
+				border: 0;
+			}
+			.btn-download i { margin-right: 0.3rem; }
+			/* contact form */
+			form .fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+			.field { width: 100%; }
+			.field.half { width: calc(50% - 0.5rem); }
+			label { color: #f5e5b5; font-weight: 500; letter-spacing: 1px; margin-bottom: 0.3rem; display: block; }
+			input, textarea, select {
+				width: 100%;
+				padding: 1rem;
+				background: rgba(255,255,240,0.1);
+				border: 2px solid rgba(255,215,0,0.3);
+				border-radius: 30px;
+				color: #fff;
+				font-family: inherit;
+				font-size: 1rem;
+				outline: none;
+			}
+			input:focus, textarea:focus { border-color: #ffb400; }
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				list-style: none;
+				padding: 0;
+			}
+			.actions input, .actions .button {
+				background: #ffb400;
+				border: none;
+				padding: 1rem 2.8rem;
+				border-radius: 40px;
+				font-weight: 700;
+				color: #1e1f23 !important;
+				cursor: pointer;
+				font-size: 1rem;
+				transition: 0.2s;
+				border: 2px solid transparent;
+			}
+			.actions input:hover, .actions .button:hover {
+				background: transparent;
+				border-color: #ffb400;
+				color: #ffb400 !important;
+			}
+			.icons {
+				display: flex;
+				gap: 1.5rem;
+				list-style: none;
+				margin-top: 2rem;
+				justify-content: center;
+			}
+			.icons li a {
+				border: 2px solid #ffb400;
+				border-radius: 100%;
+				height: 3rem;
+				width: 3rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #ffb400;
+				font-size: 1.3rem;
+				border-bottom: none;
+			}
+			/* floating whatsapp */
+			.float-wa {
+				position: fixed;
+				bottom: 25px;
+				right: 25px;
+				background: #25D366;
+				color: white;
+				border-radius: 60px;
+				padding: 0.9rem 1.5rem;
+				font-size: 1.6rem;
+				box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+				z-index: 99;
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				border: 3px solid white;
+				transition: 0.2s;
+			}
+			.float-wa span { font-size: 1.2rem; font-weight: 600; padding-right: 0.5rem; }
+			.float-wa:hover { background: #20b859; transform: scale(1.05); color: white; }
+			#footer {
+				margin-top: 2rem;
+				color: rgba(255,255,240,0.5);
+				font-size: 0.9rem;
+			}
+			/* responsive */
+			@media (max-width: 600px) {
+				#header { padding: 1.5rem; }
+				#header nav ul li a { padding: 0.5rem 1.2rem; }
+				.field.half { width: 100%; }
+				.float-wa { padding: 0.6rem 1rem; font-size: 1.3rem; }
+				.float-wa span { display: none; }
+			}
+		</style>
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header with school name & location -->
+					<header id="header">
+						<div class="logo">
+							<span class="fas fa-school"></span>
+						</div>
+						<div class="content">
+							<div class="inner">
+								<h1>TWIN KIDS ACADEMY</h1>
+								<p>Utawala, Nairobi · Excellence, Integrity, Community</p>
+							</div>
+						</div>
+						<nav>
+							<ul>
+								<li><a href="#home">Home</a></li>
+								<li><a href="#noticeboard">Noticeboard</a></li>
+								<li><a href="#exams">Exams</a></li>
+								<li><a href="#contact">Contact</a></li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- HOME (formerly intro, adapted) -->
+							<article id="home" class="active">
+								<h2 class="major">Welcome</h2>
+								<span class="image main"><img src="assets/css/header.webp" alt="Kenyan school children" /></span>
+								<p><strong>Twin Kids Academy – Utawala</strong> is a bridge between parents and the school. We believe in transparent communication. Here you'll find the latest memos, term dates, fee reminders, newsletters and exam results. <br /> 
+								Keep connected with us through this noticeboard and feel free to reach out via WhatsApp or the contact form.</p>
+								<p>📍 Located along Eastern Bypass, Utawala, Nairobi. <br />🎓 Competency based curriculum + 8-4-4 system. We nurture leaders.</p>
+							</article>
+
+						<!-- NOTICEBOARD (replaces Work) -->
+							<article id="noticeboard">
+								<h2 class="major">📋 School Noticeboard</h2>
+								<span class="image main"><img src="assets/css/header2.webp" alt="notice board" /></span>
+								<p><i class="fas fa-bullhorn"></i> Latest updates from administration – memos, fees, term dates & newsletters.</p>
+								<ul class="notice-list" id="dynamic-notices">
+									<!-- injected via js -->
+								</ul>
+								<div style="margin-top:2rem; background: rgba(0,0,0,0.3); border-radius: 30px; padding:1.5rem;">
+									<h3>📆 Term 1, 2025</h3>
+									<p>Opened: 6th Jan · closes: 10th Apr <br> Half term: 20th Feb – 24th Feb<br> Fees deadline: 25th Jan (no penalties yet)</p>
+								</div>
+							</article>
+
+						<!-- EXAM RESULTS & PARENT COMMUNICATION (replaces About) -->
+							<article id="exams">
+								<h2 class="major">📊 Exams & results</h2>
+								<span class="image main"><img src="assets/css/header1.webp" alt="exams" /></span>
+								<p>Download exam results, grade cards and communication from teachers.</p>
+								<ul class="exam-list" id="exam-list">
+									<!-- dynamic from js -->
+								</ul>
+								<div style="margin-top: 2rem; border-top: 2px solid #b8860b; padding-top: 1rem;">
+									<h3>📢 Parents’ memo</h3>
+									<p><i class="fas fa-chevron-circle-right" style="color:#ffb400;"></i> PTA meeting 15th March @ 9:00 am – mandatory for grade 8 parents.</p>
+									<p><i class="fas fa-chevron-circle-right" style="color:#ffb400;"></i> New uniform supplier: Kenmatt collections, Utawala.</p>
+								</div>
+							</article>
+
+						<!-- CONTACT (original but kept) -->
+							<article id="contact">
+								<h2 class="major">Contact</h2>
+								<form method="post" action="#">
+									<div class="fields">
+										<div class="field half">
+											<label for="name">Name</label>
+											<input type="text" name="name" id="name" />
+										</div>
+										<div class="field half">
+											<label for="email">Email</label>
+											<input type="text" name="email" id="email" />
+										</div>
+										<div class="field">
+											<label for="message">Message</label>
+											<textarea name="message" id="message" rows="4"></textarea>
+										</div>
+									</div>
+									<ul class="actions">
+										<li><input type="submit" value="Send Message" class="primary" /></li>
+										<li><input type="reset" value="Reset" /></li>
+									</ul>
+								</form>
+								<ul class="icons">
+									<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+									<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+									<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="#" class="icon brands fa-whatsapp"><span class="label">WhatsApp</span></a></li>
+								</ul>
+							</article>
+
+						<!-- Elements (hidden, but keep for reference if needed) -->
+							<article id="elements" style="display:none;">...</article>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<p class="copyright">© Twin Kids Academy 2025 | Utawala, Nairobi. Design inspired by HTML5 UP.</p>
+					</footer>
+
+			</div>
+
+		<!-- BG -->
+			<div id="bg"></div>
+
+		<!-- Floating WhatsApp -->
+			<a href="https://wa.me/254712345678?text=Hello%20Twin%20Kids%20Academy%2C%20I%20have%20a%20question." class="float-wa" target="_blank">
+				<i class="fab fa-whatsapp"></i> <span>Chat with us</span>
+			</a>
+
+			<script src="assets/js/script.js"></script>
+
+		<!-- Scripts (external JS) -->
+		<script id="external-js">
+			(function() {
+				// Remove is-preload after page load
+				window.addEventListener('load', function() {
+					document.body.classList.remove('is-preload');
+				});
+
+				// Simulate navigation: show correct article on hash change
+				const articles = document.querySelectorAll('#main article');
+				const links = document.querySelectorAll('#header nav a');
+
+				function activateArticle(id) {
+					if (!id) id = 'home';
+					articles.forEach(art => art.classList.remove('active'));
+					const target = document.getElementById(id);
+					if (target) target.classList.add('active');
+					else document.getElementById('home').classList.add('active');
+				}
+
+				function handleHash() {
+					let hash = window.location.hash.substring(1);
+					if (!hash || hash === '') hash = 'home';
+					activateArticle(hash);
+				}
+
+				links.forEach(link => {
+					link.addEventListener('click', (e) => {
+						e.preventDefault();
+						const href = link.getAttribute('href'); // #intro etc
+						const id = href.substring(1);
+						window.location.hash = id;
+						activateArticle(id);
+					});
+				});
+
+				window.addEventListener('hashchange', handleHash);
+				if (!window.location.hash) window.location.hash = 'home';
+				else handleHash();
+
+				// ****** POPULATE NOTICEBOARD & EXAMS (dynamic content) ******
+				const notices = [
+					{ date: '14 Feb 2025', tag: 'MEMO', text: 'School will close at 2:00pm on Friday for staff training.' },
+					{ date: '10 Feb 2025', tag: 'FEES', text: 'Fee balance deadline extended to 28th Feb. Download fee structure.' },
+					{ date: '5 Feb 2025', tag: 'NEWSLETTER', text: 'January newsletter — achievements and updates.', link: '#' },
+					{ date: '1 Feb 2025', tag: 'TERM DATES', text: 'Term 2 starts 5th May 2025 (tentative).' },
+				];
+
+				const exams = [
+					{ date: '12 Feb 2025', desc: 'Grade 4 - Midterm results', download: '#' },
+					{ date: '10 Feb 2025', desc: 'Form 2 CAT 2 results', download: '#' },
+					{ date: '28 Jan 2025', desc: 'Grade 7 end term report', download: '#' },
+					{ date: '20 Jan 2025', desc: 'PP2 assessment scores', download: '#' },
+				];
+
+				function renderList(listId, items, isExam = false) {
+					const container = document.getElementById(listId);
+					if (!container) return;
+					container.innerHTML = '';
+					items.forEach(item => {
+						const li = document.createElement('li');
+						if (!isExam) {
+							li.innerHTML = `<span class="notice-date">${item.date}</span> 
+											<span class="notice-tag">${item.tag}</span> 
+											<span style="flex:1; margin-left:1rem;">${item.text}</span> 
+											${item.link ? '<a href="#" class="btn-download"><i class="fas fa-download"></i> PDF</a>' : ''}`;
+						} else {
+							li.innerHTML = `<span class="exam-date">${item.date}</span> 
+											<span style="flex:1;">${item.desc}</span> 
+											<a href="${item.download}" class="btn-download"><i class="fas fa-file-pdf"></i> download</a>`;
+						}
+						container.appendChild(li);
+					});
+				}
+
+				renderList('dynamic-notices', notices, false);
+				renderList('exam-list', exams, true);
+
+				// small reset for contact form (prevent actual submit)
+				const contactForm = document.querySelector('#contact form');
+				if (contactForm) {
+					contactForm.addEventListener('submit', (e) => {
+						e.preventDefault();
+						alert('Thank you for contacting Twin Kids Academy. We’ll reply soon via WhatsApp or email.');
+						contactForm.reset();
+					});
+				}
+			})();
+		</script>
+
+		<!-- Legacy scripts placeholder (optional, but keep structure) -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
